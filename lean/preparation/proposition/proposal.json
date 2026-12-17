@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "groups",
+      "id": "group",
+      "lean_fragment": "∃ (G X : Type) (_ : Group G) (_ : MulAction G X)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "torsion-free",
+      "id": "torsion",
+      "lean_fragment": "∀ g : G, IsOfFinOrder g → g = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "barely transitive",
+      "id": "infinite",
+      "lean_fragment": "Infinite G ∧ Infinite X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "barely transitive",
+      "id": "faithful",
+      "lean_fragment": "∀ g h : G, (∀ x : X, g • x = h • x) → g = h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "barely transitive",
+      "id": "transitive",
+      "lean_fragment": "∀ x y : X, ∃ g : G, g • x = y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "barely transitive",
+      "id": "orbit",
+      "lean_fragment": "∀ H : Subgroup G, H ≠ ⊤ → ∀ x : X, (Set.range fun h : H => (h : G) • x).Finite",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-28de0fd52ed1a3200391640bfed3e958ef1dc5c0",
+  "reading": {
+    "en": {
+      "contribution": "A single orbit for the whole group must be infinite, yet restricting the action to any proper subgroup must split it into finite orbits. Can this occur without any nonidentity element of finite order?",
+      "credit": "The Kourovka Notebook credits B. Hartley for Problem 15.21, signed by V. V. Belyaev. Problem 15.20 gives the definition of barely transitive. Bespoke Labs supplied the catalog record. M. Kuzucuoğlu studied the question for simple groups.",
+      "motivation": "Can an infinite transitive permutation group have only finite orbits on restriction to every proper subgroup, even when the group is torsion-free?",
+      "statement": "Is there a torsion-free group $G$ acting faithfully and transitively on an infinite set $X$ such that every orbit of every proper subgroup of $G$ is finite?",
+      "title": "Existence of torsion-free barely transitive groups"
+    },
+    "zh": {
+      "contribution": "全群作用只有一条无限轨道，限制到任意真子群后，这条轨道却要分裂成有限轨道。没有非平凡有限阶元素时还能出现这种现象吗？",
+      "credit": "《考罗夫卡笔记》第 15.21 题注明问题出自 B. Hartley，题末署名 V. V. Belyaev。第 15.20 题给出了 barely transitive 的定义。单题目录由 Bespoke Labs 提供。M. Kuzucuoğlu 研究了单群的情形。",
+      "motivation": "一个无挠置换群能否传递地作用于无限集，而它的每个真子群都只有有限轨道？",
+      "statement": "是否存在无挠群 $G$，使它忠实且传递地作用于某个无限集 $X$，并且 $G$ 的每个真子群的每条轨道都有限？",
+      "title": "无挠群能否忠实且传递地作用于无限集，使每个真子群的轨道都有限？"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-181913-3A07-TorsionFreeBarelyTransitive",
+  "review_scope": {
+    "boundary_cases": "The whole group has one infinite orbit and is excluded from the last quantifier. The trivial subgroup has singleton orbits. No uniform bound on orbit sizes is imposed.",
+    "correspondence": {
+      "conclusion": "An infinite torsion-free permutation group acts transitively with every proper subgroup having only finite orbits.",
+      "correspondence": "Pointwise agreement implies equality of group elements, and each ordered pair of points is linked by an element. For every proper subgroup H and every point x, the range of h acting on x is precisely its H-orbit.",
+      "definitions": "The opening sentence of Problem 15.20 defines barely transitive. Faithfulness realizes the acting group as a permutation group. An infinite permutation group needs an infinite underlying set.",
+      "hypotheses": "A group is torsion-free if the identity is its only element of finite order. A faithful action gives different permutations for distinct elements. Transitivity means that some group element sends $x$ to $y$ for each pair $x,y\\in X$. For each proper subgroup $H$ and each $x\\in X$, the orbit $Hx$ must be finite. Its size may depend on both $H$ and $x$.",
+      "reviewer": "site-review-sC3CsmtRGUDXz1uiq31atoobQnyk4RYZt94pjKSqloA",
+      "scope": "Question 15.21 uses the definition in 15.20 without the local finiteness assumption of the separate question there.",
+      "source_statement": "(B. Hartley). Do there exist torsion-free barely transitive groups?"
+    },
+    "dependencies": "Mathlib Group, MulAction, IsOfFinOrder, Subgroup, Set.range, Set.Finite and Infinite.",
+    "domains": "Abstract permutation groups and their underlying sets. There is no finite generation or simplicity assumption. In any example a countable set of elements moves one point to infinitely many distinct points. These elements must generate the whole group, since otherwise a proper subgroup has an infinite orbit. Transitivity then makes the set countable too.",
+    "nonvacuity": "Translations of the integers give a faithful transitive torsion-free action. The subgroup of even translations has infinite orbits, illustrating the extra requirement on proper subgroups.",
+    "preparer": "site-publication-28de0fd52ed1a3200391640bfed3e958ef1dc5c0",
+    "reviewer": "site-review-sC3CsmtRGUDXz1uiq31atoobQnyk4RYZt94pjKSqloA",
+    "source_sha256": "2fbf4b0ac2e99e4494b868c594c52bd52d57e875232e4a00d2a9728423e1acf9",
+    "target_digest": "a1d8b2246413d97ab7e360358dbfb9044b603c497ad31b7e164007dbbea811f3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "B. Hartley"
+    ],
+    "locator": "ConjectureBench, kourovka-main-15-021, statement.text, line 1 before the signature",
+    "path": "README.md",
+    "prior_credit": "The Kourovka Notebook credits B. Hartley for Problem 15.21, signed by V. V. Belyaev. Problem 15.20 gives the definition of barely transitive. Bespoke Labs supplied the catalog record. M. Kuzucuoğlu studied the question for simple groups.",
+    "revision": "28de0fd52ed1a3200391640bfed3e958ef1dc5c0",
+    "sha256": "2fbf4b0ac2e99e4494b868c594c52bd52d57e875232e4a00d2a9728423e1acf9"
+  },
+  "source_digest": "2fbf4b0ac2e99e4494b868c594c52bd52d57e875232e4a00d2a9728423e1acf9",
+  "sources": {
+    "README.md": {
+      "sha256": "2fbf4b0ac2e99e4494b868c594c52bd52d57e875232e4a00d2a9728423e1acf9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.GroupTheory.OrderOfElement\nimport Mathlib.GroupTheory.GroupAction.Basic\n\ndef wishpool_target_prop : Prop :=\n  ∃ (G X : Type) (_ : Group G) (_ : MulAction G X),\n    Infinite G ∧ Infinite X ∧\n    (∀ g : G, IsOfFinOrder g → g = 1) ∧\n    (∀ g h : G, (∀ x : X, g • x = h • x) → g = h) ∧\n    (∀ x y : X, ∃ g : G, g • x = y) ∧\n    ∀ H : Subgroup G, H ≠ ⊤ → ∀ x : X, (Set.range fun h : H => (h : G) • x).Finite",
+    "state": "preparing",
+    "target_digest": "a1d8b2246413d97ab7e360358dbfb9044b603c497ad31b7e164007dbbea811f3"
+  },
+  "target_id": "proposition"
+}
