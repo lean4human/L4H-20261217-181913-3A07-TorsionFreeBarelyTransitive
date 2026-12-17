@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The action laws permit trivial groups or point sets in isolation. The infinitude clauses remove these from the full witness.",
+      "clause": "group",
+      "conclusion": "A faithful action identifies the group with its permutation image. Thus this existential formulation represents a permutation group.",
+      "definitions": "Mathlib MulAction encodes the identity and multiplication laws for a left action, hence each group element acts by a permutation.",
+      "dependencies": "The group and action binders are explicit. A countable subgroup with infinite orbit must be the whole group, by the proper subgroup condition.",
+      "hypotheses": "The same action is used for faithfulness, transitivity, and all subgroup orbits in the rest of the proposition.",
+      "nonvacuity": "Infinite groups admit regular permutation actions on themselves. Further requirements on their proper subgroup orbits remain substantive.",
+      "quantifiers": "The outer existential chooses a group, a point set, and one action of the group on that set.",
+      "scope_and_credit": "The adjacent Notebook definition describes an infinite transitive permutation group. The enclosing question is credited to Hartley by Belyaev.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity has finite order and satisfies the implication. A nonidentity involution would violate it.",
+      "clause": "torsion",
+      "conclusion": "The witness is required to be torsion-free simultaneously with the four requirements on the permutation action and its orbits.",
+      "definitions": "Mathlib IsOfFinOrder says that some positive power of the element is the identity.",
+      "dependencies": "IsOfFinOrder is the elementwise predicate from Mathlib GroupTheory.OrderOfElement.",
+      "hypotheses": "Each element of finite order must itself equal the identity. The condition concerns the group rather than one selected orbit.",
+      "nonvacuity": "The infinite cyclic group is torsion-free. Its regular action fails the finite-orbit requirement for its subgroup of index two.",
+      "quantifiers": "The finite-order implication applies to every element of the chosen ambient group, including elements of point stabilizers.",
+      "scope_and_credit": "The adjective torsion-free is explicit in Hartley's question. Kuzucuoğlu's negative result in the abstract is restricted to a case for simple groups.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty or finite point set cannot satisfy the target, even if the identity action on it is transitive by the quantified formula.",
+      "clause": "infinite",
+      "conclusion": "A transitive action on an infinite set makes the group infinite because the map sending a group element to a chosen point's image is surjective.",
+      "definitions": "Infinite is Mathlib's predicate for a carrier with infinitely many distinct elements.",
+      "dependencies": "Infinitude of both carriers makes the equivalent permutation-group conventions explicit. The two implications use faithfulness and transitivity respectively.",
+      "hypotheses": "The original definition asks for an infinite permutation group. A faithful action on a finite set would embed it in a finite permutation group.",
+      "nonvacuity": "A group's action on its own carrier by left multiplication preserves infinitude and gives one orbit whenever the group is infinite.",
+      "quantifiers": "Both the group carrier and the point set satisfy infinitude for the same witness.",
+      "scope_and_credit": "The opening sentence of Problem 15.20 specifies an infinite transitive permutation group and supplies the definition for Problem 15.21.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity need not be the only element fixing an individual point. It must be the only element fixing all points.",
+      "clause": "faithful",
+      "conclusion": "The witness realizes the original abstract group as an infinite subgroup of the permutation group on its point set.",
+      "definitions": "This is injectivity of the homomorphism from the ambient group into the permutations of the point set.",
+      "dependencies": "The formulation uses equality of Mathlib MulAction values and requires no choice of a separate permutation homomorphism.",
+      "hypotheses": "Faithfulness concerns the whole action. An individual point may have a nontrivial stabilizer.",
+      "nonvacuity": "The left regular action is faithful because equality of two translations evaluated at the identity gives equality of the translating elements.",
+      "quantifiers": "For every ordered pair of group elements, agreement on every point implies equality of the two elements.",
+      "scope_and_credit": "Faithfulness comes from the word permutation group in the Notebook definition. The cited N-barely transitive variant also keeps faithfulness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A point can be sent to itself by the identity. The explicit requirement of infinitude prevents vacuous transitivity on the empty set.",
+      "clause": "transitive",
+      "conclusion": "The action has one infinite orbit under the whole group, with only finite orbits under each proper subgroup.",
+      "definitions": "Transitivity is the existence of a translating group element for each ordered pair of starting and ending points.",
+      "dependencies": "The existential translation and action notation use the same group and point carriers as the rest of the proposition.",
+      "hypotheses": "The translating element ranges over the entire group. The premise does not require transitivity from any proper subgroup.",
+      "nonvacuity": "In the regular left action the product of the desired destination and the inverse of the starting point sends the latter to the former.",
+      "quantifiers": "Every pair of points is considered, with the group element allowed to depend on the two points.",
+      "scope_and_credit": "Problem 15.20 calls the permutation group transitive. That term applies unchanged to the torsion-free question immediately following it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial subgroup has singleton orbits. The full group is excluded since its orbit is the entire infinite point set.",
+      "clause": "orbit",
+      "conclusion": "Finiteness applies to the carrier of each orbit. It imposes no independent finiteness condition on the subgroup or its stabilizers.",
+      "definitions": "The range of the map sending a subgroup element to the image of a fixed point under that element is precisely its orbit.",
+      "dependencies": "The range uses the subtype of a Mathlib subgroup and its coercion into the ambient action. Set.Finite asserts finiteness of that orbit.",
+      "hypotheses": "A proper subgroup need not be normal. Orbit size is allowed to vary with the subgroup and the point.",
+      "nonvacuity": "A transitive action of the infinite cyclic group on itself has infinite orbits for the subgroup of even integers, so the orbit clause has mathematical force.",
+      "quantifiers": "The target ranges over every subgroup distinct from the whole group and over every point of the chosen action.",
+      "scope_and_credit": "The Notebook says every proper subgroup. The cited N-barely transitive condition concerns only proper normal subgroups.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7ac4259c8c0efe3a7f3d537457b943eaecddb39a12cc8e619315fafa6d6bf864",
+  "repository": "lean4human/L4H-20261217-181913-3A07-TorsionFreeBarelyTransitive",
+  "reviewer_operation": "site-review-sC3CsmtRGUDXz1uiq31atoobQnyk4RYZt94pjKSqloA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed catalogue record contains one signed existence question. The nearby Notebook definition supplies the meaning of barely transitive. The Lean target expresses each condition on a single group action, including the orbit condition for every proper subgroup.",
+  "source_digest": "2fbf4b0ac2e99e4494b868c594c52bd52d57e875232e4a00d2a9728423e1acf9",
+  "target_id": "proposition"
+}
