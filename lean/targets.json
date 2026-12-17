@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-181913-3A07-TorsionFreeBarelyTransitive",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "a1d8b2246413d97ab7e360358dbfb9044b603c497ad31b7e164007dbbea811f3",
+      "source": {
+        "revision": "28de0fd52ed1a3200391640bfed3e958ef1dc5c0",
+        "path": "README.md",
+        "sha256": "2fbf4b0ac2e99e4494b868c594c52bd52d57e875232e4a00d2a9728423e1acf9",
+        "authors": [
+          "B. Hartley"
+        ],
+        "locator": "ConjectureBench, kourovka-main-15-021, statement.text, line 1 before the signature",
+        "prior_credit": "The Kourovka Notebook credits B. Hartley for Problem 15.21, signed by V. V. Belyaev. Problem 15.20 gives the definition of barely transitive. Bespoke Labs supplied the catalog record. M. Kuzucuoğlu studied the question for simple groups."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is there a torsion-free group $G$ acting faithfully and transitively on an infinite set $X$ such that every orbit of every proper subgroup of $G$ is finite?",
+          "title": "Existence of torsion-free barely transitive groups",
+          "value": "A single orbit for the whole group must be infinite, yet restricting the action to any proper subgroup must split it into finite orbits. Can this occur without any nonidentity element of finite order?"
+        },
+        "zh": {
+          "statement": "是否存在无挠群 $G$，使它忠实且传递地作用于某个无限集 $X$，并且 $G$ 的每个真子群的每条轨道都有限？",
+          "title": "无挠群能否忠实且传递地作用于无限集，使每个真子群的轨道都有限？",
+          "value": "全群作用只有一条无限轨道，限制到任意真子群后，这条轨道却要分裂成有限轨道。没有非平凡有限阶元素时还能出现这种现象吗？"
+        }
+      }
+    }
+  }
 }
